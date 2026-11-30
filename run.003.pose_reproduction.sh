@@ -13,7 +13,8 @@ paramdir="${rootdir}/zzz.parameters"
 scriptdir="${rootdir}/zzz.scripts"
 dtpref="DT${DT_MODE}"
 
-random_seeds=${DT_SEEDS}
+# create list of random seeds (ADD OR EDIT HERE)
+declare -a random_seeds=(1 2 4)
 
 echo "Beginning DOCKing run for all systems with seeds ${random_seeds[*]}"
 
