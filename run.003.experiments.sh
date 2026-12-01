@@ -19,6 +19,7 @@ echo "Beginning ${DT_MODE} run for all systems in ${DT_SYS} with seeds ${random_
 
 if [[ ${DT_MODE} =~ "FDPR" ]]; then
 	
+	echo "`date`"
 	# run all systems for each set of random seeds
 	for seed in "${random_seeds[@]}"; do
 		echo "Running seed ${seed}"
@@ -36,6 +37,7 @@ fi # end FDPR
 if [[ ${DT_MODE} =~ "GAFL" ]]; then
 		
 	echo "Generating focused fragment libraries for all systems..."
+	echo "`date`"
 	# for all systems, run through and create the fragment libraries
 	# generally a fast step
 	bash ${scriptdir}/FL_gen_fraglib.sh
@@ -62,8 +64,9 @@ if [[ ${DT_MODE} =~ "GAFL" ]]; then
 fi # end GAFL
 	
 if [[ ${DT_MODE} =~ "DNFL" ]]; then
-
+	
 	echo "DNFL is under construction!"
+	echo "`date`"
 	exit
 	# insert Di's code here
 
