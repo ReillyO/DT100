@@ -25,7 +25,7 @@ wait
 
 echo `date`
 
-# dock all ligands
+# run all requested experiments
 bash run.003.experiments.sh
 wait
 

@@ -1,14 +1,18 @@
 #!/bin/bash
 
-# Script will run DOCK pose reproduction on every system listed in the
-# zzz.parameters/system_list.txt file and write out 100 scored poses for
-# sucess/scorefail/samplefail analysis. 
+# Script will run 10 generations of DOCK GA using elitism 
+# with SGE as the fitness function on every system listed in the
+# zzz.parameters/system_list.txt file 
+
+# This is intended to be used in the second step of FL GA 
+# after roulette has been run to "shuffle" the molecule
 
 # ARGUMENTS:
+#  - trial label (ex. seed1)
 #  - simplex random seed (ex. 1)
 
 # sample usage:
-# bash all_system_FLX.sh 1
+# bash all_system_FLX.sh "seed1" 1
 
 
 ### Set some paths
@@ -20,7 +24,7 @@ sysdir="${DT_SYSDIR}"
 dtparamdir="${rootdir}/zzz.parameters"
 scriptdir="${rootdir}/zzz.scripts"
 
-### Set random seed
+### Set label and random seed
 label=${1}
 seed=${2}
 
@@ -37,7 +41,9 @@ while read system; do
 	cp ${dockparamdir}/flex_drive.tbl ./flex_drive.tbl
 
 
-	# do a quick DOCK in-and-out to give the ligand a proper header
+	# do a quick DOCK in-and-out to give the ligand a proper header which
+	# will be used to search for any ligands identical to the crystal and 
+	# to determine if new upper bounds need to be set for the run
 	cat > calc_stats.in << EOF
 conformer_search_type                                        rigid
 use_internal_energy                                          no
@@ -115,10 +121,13 @@ EOF
 	grep "Formal_Charge:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt; 
 	sed -i "s/#* *Formal_Charge: *//g" TMP_stat.txt
 	stat=`cat TMP_stat.txt`
-	stat=${stat//-/}
+	stat=${stat//-/} # absolute value
         if (( $(echo "${stat} > ${ga_constraint_formal_charge}" | bc -l) )); then
                 ga_constraint_formal_charge=${stat}
         fi
+
+	# now that we have collected any unusual values for the system, we can create
+	# the DOCK input file 
 	
 	# create DOCK input file with system-specific nomenclature
 ########################################################################################
@@ -205,7 +214,6 @@ EOF
 ################################################################################
 	
 	# run DOCK as background process
-	#echo "Running DOCK elitism for ${system}"
 	${dockbin}/dock6 -i elitism.in -o elitism.out &	
 	
 	cd ${sysdir}
@@ -223,6 +231,7 @@ done < ${dtparamdir}/system_list.txt
 # ensure all background DOCKing finishes
 wait
 
+# clean up extraneous parameter and system files
 while read system; do
 	cd ${sysdir}/${system}/003.GA_fl_${label}/
 	rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph

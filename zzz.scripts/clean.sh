@@ -51,7 +51,7 @@ fi
 exit
 
 if [ -s ${rootdir}/*Performance_Summary.txt ]; then
-    echo "Delete extant Performance_Summarys and output (`realpath --relative-to=./ ${rootdir}/zzz.analysis`)?"
+    echo "Delete extant Performance_Summarys and Slurm output (.out files)?"
     echo -n "y/N:"
     read rem
     if [ "${rem}" = "y" ]; then

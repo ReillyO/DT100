@@ -20,6 +20,7 @@ scriptdir="${rootdir}/zzz.scripts"
 DT_PREF="DT${DT_SYS}"
 DT_FILE="${DT_PREF}.tar.gz"
 
+# fetch files from Ringo (hosted by Rizzo lab)
 if [ ! -e ${rootdir}/${DT_FILE} ]; then 
 	echo -e "\nFetching files (speed may vary depending on internet connection)\n"
 	wget --no-check-certificate --directory-prefix=${rootdir} ${DT_URL} -O ${DT_FILE}
@@ -27,8 +28,9 @@ else
 	echo -e "\nFound tarball with filename ${DT_FILE}; systems in this file will be used for the DT test. If you would like the script to re-download the tarball from the DOCK website, delete the ${DT_FILE} file from this directory and run the script again.\n"
 fi
 
+# check that desired file was actually downloaded
 if [ ! -s ${rootdir}/${DT_FILE} ]; then
-	echo "Something went wrong with the download. Exiting..."
+	echo "ERROR: Cannot find the expected file after running wget. Exiting..."
 	exit 1
 fi
 

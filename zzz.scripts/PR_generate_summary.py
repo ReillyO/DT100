@@ -6,6 +6,9 @@ from collections import defaultdict
 #  - experiment/expt:  Seed or other condition
 #  - case:             Particular PDB code under given condition/seed
 
+# Generates a performance summary for a PR experiment based on reported
+# RMSDs for each case
+
 def performance_string_from_list(rmsd_list):
     if rmsd_list[0] < 2.0: return "Success"
     elif rmsd_list[0] == 123456789.0: return "No Poses Generated"
@@ -202,7 +205,7 @@ output = []
 
 if out_prefix != "GENERATE_REFERENCE":
 	output.append("#######################################################")
-	output.append("#             DT100 Performance Summary               #")
+	output.append("#        Pose Reproduction Performance Summary        #")
 	output.append("#######################################################")
 	output.append("")
 	nsys = str(len(sys_perf_dict.keys()))
@@ -281,7 +284,7 @@ else: # generating a reference file
     print(f"NOTE: generating reference file. Will be stored in ref_FDPR_Performance_Summary.txt") 
 	
     output.append("#######################################################")
-    output.append("#             DT100 Performance Summary               #")
+    output.append("#     Pose Reproduction Performance Reference         #")
     output.append("#######################################################")
     output.append("")
     nsys = str(len(sys_perf_dict.keys()))

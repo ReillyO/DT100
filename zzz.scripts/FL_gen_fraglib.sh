@@ -13,6 +13,7 @@ sysdir="${DT_SYSDIR}"
 dtparamdir="${rootdir}/zzz.parameters"
 scriptdir="${rootdir}/zzz.scripts"
 
+# reads from system_list.txt in $dtparamdir
 while IFS= read -r system; do
 	cd ${sysdir}/${system}
 

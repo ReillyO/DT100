@@ -1,15 +1,16 @@
 #!/bin/bash
 
 #
-# This script will run the grid program. Parameters to set include the attractive and repulsive vdw
-# exponents. We usually do 6-9, respectively, to 'soften' the receptor landscape. Grid spacing is
-# typically set to 0.4. The box margin, or the distance beyond the spheres in every direction is 
-# typically set to 8 angstroms. Finally, make sure sphcut and maxkeep match the previous csh script.
+# This script will run the grid program to generate grids for all DT systems.
+# Parameters to set include the attractive and repulsive vdw exponents. 
+# We usually do 6-9, respectively, to 'soften' the receptor landscape. 
+# Grid spacing is typically set to 0.4. 
+# The box margin, or the distance beyond the spheres in every direction is 
+# typically set to 8 angstroms. 
 #
-# This script will spawn one instance of GRID per system, which can be computationally intensive.
 
 
-### Set some variables manually
+### Set grid generation variables (can be adjusted)
 attractive="6"
 repulsive="9"
 grid_spacing="0.3"
@@ -32,8 +33,8 @@ nrun=1
 # Check to see if grid generation is necessary by counting number of
 # complete grids (.bmps) and number of systems
 if [ `ls ${sysdir}/????/002.grid_gen/????.rec.bmp | wc -l` = `ls -d ${sysdir}/*/ | wc -l` ]; then 
-	echo "ERROR: Grids are already present! Please use zzz.scripts/clean.sh to clear them if you wish to re-calculate.";
-	echo "Exiting grid generation."
+	echo "WARNING: Grids are already present! Please use zzz.scripts/clean.sh to clear them if you wish to re-calculate.";
+	echo "Exiting grid generation. (Multi-step script will continue to next step)"
 	exit
 fi
 
@@ -62,7 +63,7 @@ while read system; do
 	
 	
 	
-	### Link and copy some files here
+	### Copy system files here
 	cp ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
 	cp ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
 	
@@ -86,7 +87,7 @@ EOF
 	${dockbin}/showbox < box.in > v.002.txt
 	
 	
-	### Construct grid using receptor mol2 file and generated box
+	### Construct grid using receptor mol2 file and generated box.pdb
 	# input file:
 	##################################################
 	cat  >grid.in<<EOF
@@ -117,6 +118,9 @@ EOF
 	
 	rm -f ./${system}.rec.clean.mol2 
 	rm -f ./${system}.rec.clust.close.sph 
+
+	rm -f ./vdw.defn
+        rm -f ./chem.defn
 	
 	cd ${sysdir}
 
@@ -135,6 +139,7 @@ wait
 
 echo "Finished grid generation."
 
+# Run through and check if any systems failed to generate a grid
 while read system; do
 	if [ ! -s ${sysdir}/${system}/002.grid_gen/*bmp ]; then
 		echo "WARNING: ${system} failed grid generation!"

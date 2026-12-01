@@ -9,7 +9,7 @@
 #  - simplex random seed (ex. 1)
 
 # sample usage:
-# bash all_system_FLX.sh 1
+# bash all_system_FLX.sh "seed1" 1
 
 
 ### Set some paths
@@ -27,7 +27,7 @@ seed=${2}
 # Set counter for batching
 nrun=1
 
-# loop reads systems from system_list.txt in parameters
+# loop reads systems from system_list.txt in $dtparamdir
 while read system; do
 	# move to system directory and copy in pertinent files
 	mkdir ${sysdir}/${system}/003.pose_rep_${label}/
@@ -135,10 +135,12 @@ done < ${dtparamdir}/system_list.txt
 # ensure all background DOCKing finishes
 wait
 
+# clean up trial directories by removing param and system files
 while read sys; do
 	cd ${sysdir}/${sys}/003.pose_rep_${label}/
 	rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
 	cd ${sysdir}
 done < ${dtparamdir}/system_list.txt
 
+# just to be safe
 wait

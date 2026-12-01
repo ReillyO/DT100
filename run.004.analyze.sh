@@ -4,6 +4,7 @@
 # Script will:
 #  - Collect symmetry-corrected RMSDs for each pose in each system and
 #    dump them into a specified .txt file ($rmsd_dump_file)
+#    - Same with Tanimoto scores for a FL run
 #  - Use a Python script to determine whether each system saw a Success,
 #    Sampling Failure, or Scoring failure using the collected RMSDs
 #  - The same Python script will compare the performance to a bundled 

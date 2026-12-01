@@ -1,14 +1,12 @@
 #!/bin/bash
 
-# Environment variables should be set according to user's environment
-
 # THIS SHOULD BE RUN USING source ./run.000.prepare_env 
 
 ##########################################################
 #        START user editing section                      #
 ##########################################################
 
-# DT_MODE options:
+# Current DT_MODE options:
 #
 #   FDPR: Flexible Docking Pose Reproduction - re-docks the ligand of
 #         each system to its receptor and checks accuracy
@@ -62,13 +60,13 @@ if [ ! -e ${DT_MAINDIR} ]; then
 	unset DT_MAINDIR
 fi
 
-if [ ! -e ${DOCKHOME} ]; then
-	echo "ERROR: DOCKHOME path does not exist! Please correct and try again. DOCKHOME path will not be set."
-	unset DOCKHOME
+if [ ! -e ${DT_DOCKHOME} ]; then
+	echo "ERROR: DT_DOCKHOME path does not exist! Please correct and try again. DT_DOCKHOME path will not be set."
+	unset DT_DOCKHOME
 fi
 
 if [ -e ${DT_SYSDIR} ]; then
-	echo "ERROR: SYSDIR path already exists! Please save any important data or delete it before re-trying. SYSDIR path will not be set."
+	echo "ERROR: DT_SYSDIR path already exists! Please save any important data or delete it before re-trying. DT_SYSDIR path will not be set."
 	unset DT_SYSDIR
 else
 	echo "Attempting to create zzz.DT_systems directory in `realpath --relative-to=./ ${DT_MAINDIR}`"

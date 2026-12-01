@@ -5,6 +5,8 @@ from collections import defaultdict
 # Infile should be a text file with one number per line describing
 # all Mol2 indices to be saved starting from ZERO
 
+# also note this reads through the entire Mol2
+
 try:
     infile = sys.argv[1]
     mol2file = sys.argv[2]
@@ -12,21 +14,24 @@ try:
 except:
     print("provide infile mol2file outfile")
 
+# collect indexes of molecules that should be saved from "infile"
 to_save_idxs = []
 with open(infile, 'r') as f:
     for line in f.readlines():
         to_save_idxs.append(int(line.strip()))
 
 
-mol = []  # array of strings (each string is a line)
+mol = []  # array of strings (each string is a line with endline and all)
 delim = "##########"
-prevline = delim  # makes it a little cleaner 
-keep = True
+prevline = delim
+keep = True # status updated at each mol
 curr_idx = 0
 
 if curr_idx in to_save_idxs: keep = True
 else: keep = False
 
+# read through every line of Mol2, keeping track of mol index,
+# and only save file lines when the index matches with user request
 with open(mol2file, 'r') as f:
     for line in f.readlines():
         if delim in line and delim not in prevline:
@@ -39,6 +44,7 @@ with open(mol2file, 'r') as f:
         if keep: mol.append(line)
         prevline = line
 
+# concat all the kept lines to the specified outfile
 with open(outfile, 'a') as f:
     f.write("".join(mol))
         

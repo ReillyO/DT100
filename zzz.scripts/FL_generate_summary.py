@@ -72,7 +72,7 @@ for sidx in range(0, len(seeds)):
     stats[seeds[sidx]] = [0] * len(perf_options)
 
 # initialize dict to store per-case performance (key is the case, value
-# is the performance string
+# is the performance string)
 perf_dict = defaultdict(str)
 for case in tan_dict:
     perf = performance_string_from_lists(tan_dict[case], rmsd_dict[case])
@@ -152,7 +152,7 @@ if reffile != "GENERATE_REFERENCE":
  
     output = []
     output.append("#######################################################")
-    output.append("#             DTGA Performance Summary                #")
+    output.append("#       Focused Library Performance Summary           #")
     output.append("#######################################################")
     output.append("")
     output.append(f"Test performed on {int(len(perf_dict)/len(seeds))} systems with {len(seeds)} seeds")
@@ -229,7 +229,7 @@ if reffile != "GENERATE_REFERENCE":
 else:
     output = []
     output.append("#######################################################")
-    output.append("#             DTGA Performance Summary                #")
+    output.append("#      Focused Library Performance Reference          #")
     output.append("#######################################################")
     output.append("")
     output.append(f"Test performed on {int(len(perf_dict)/len(seeds))} systems with {len(seeds)} seeds")

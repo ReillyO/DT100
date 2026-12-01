@@ -77,6 +77,7 @@ if [[ ${DT_MODE} =~ "DNFL" ]]; then
 	
 fi # end DNFL
 
+# catch case at the end in case nothing was run
 if [ ${ran_something} = "false" ]; then
 
 	echo "ERROR: DT_MODE env variable is set to an unrecognized value! Please address."

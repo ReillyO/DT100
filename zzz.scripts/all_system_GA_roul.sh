@@ -253,6 +253,8 @@ done < ${dtparamdir}/system_list.txt
 # ensure all background DOCKing finishes
 wait
 
+# run through the generated molecules and exclude any parent
+# molecules present from generation 0
 while read system; do
 	cd ${sysdir}/${system}/003.GA_fl_${label}/
 	# check for parent
@@ -270,7 +272,7 @@ while read system; do
 
 	if [ -s TMP_to_keep.txt ]; then
 		python ${scriptdir}/collect_specific_mol2s.py TMP_to_keep.txt ${system}_GA_roul.restart0010.mol2 ${system}_GA_roul.gen10_processed.mol2
-		TMP_to_keep.txt
+		rm TMP_to_keep.txt
 	else
 		echo "NOTE: system ${system} did not produce any molecules from roulette. Please review the system."
 	fi
