@@ -16,7 +16,7 @@
 export DT_MODE="100S"
 
 # testset directory
-export DT_MAINDIR="/gpfs/home/dzhang1/rizzo/DT100_alt"
+export DT_MAINDIR="/absolute/path/to/working/directory/"
 
 if [ ! -e ${DT_MAINDIR} ]; then 
 	echo "ERROR: DT_MAINDIR path does not exist! Please correct and try again."
@@ -36,7 +36,7 @@ else
 fi
 
 # path to DOCK6 folder (NOT the bin folder)
-export DT_DOCKHOME="/gpfs/home/dzhang1/dock6"
+export DT_DOCKHOME="/absolute/path/to/DOCK/installation/"
 
 if [ ! -e ${DT_DOCKHOME} ]; then
 	echo "ERROR: DT_DOCKHOME path does not exist! Please correct and try again. DT_DOCKHOME path will not be set."
