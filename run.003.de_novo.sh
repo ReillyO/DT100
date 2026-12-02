@@ -4,7 +4,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=40
 #SBATCH --job-name=DT100_dn
-#SBATCH --output=DT100_dn_leftovers.out
+#SBATCH --output=DT100_dn.out
 #SBATCH -p long-40core
 
 # run de novo on DT100 systems
@@ -146,4 +146,4 @@ EOF
 
     done
 
-done < ${paramdir}/system_leftovers.txt
+done < ${paramdir}/system_list.txt
