@@ -24,7 +24,7 @@ if [ ! -e ${DT_MAINDIR} ]; then
 fi
 
 # system directory (usually nested in testset directory)
-export DT_SYSDIR="${DT_MAINDIR}/zzz.DT_systems/"
+export DT_SYSDIR="${DT_MAINDIR}/zzz.DT_systems"
 
 if [ -e ${DT_SYSDIR} ]; then
 	echo "ERROR: SYSDIR path already exists! Please save any important data or delete it before re-trying. SYSDIR path will not be set."
@@ -38,9 +38,9 @@ fi
 # path to DOCK6 folder (NOT the bin folder)
 export DT_DOCKHOME="/absolute/path/to/DOCK/installation/"
 
-if [ ! -e ${DOCKHOME} ]; then
-	echo "ERROR: DOCKHOME path does not exist! Please correct and try again. DOCKHOME path will not be set."
-	unset DOCKHOME
+if [ ! -e ${DT_DOCKHOME} ]; then
+	echo "ERROR: DT_DOCKHOME path does not exist! Please correct and try again. DT_DOCKHOME path will not be set."
+	unset DT_DOCKHOME
 fi
 
 # URL to download testset from Rizzo lab page
@@ -54,9 +54,7 @@ else
 	echo "ERROR: Unrecognized DT_MODE setting! Download URL will not be set. Please edit the DT_MODE value in run.000.prepare_env.sh before trying again."
 fi
 
-# Random seeds to be run
-export DT_SEEDS="1 2 4"
-
+# computing
 # retain the `nproc` result or enter a custom number
 export DT_NPROC="`nproc`"
 echo "Detected ${DT_NPROC} processors in the current environment! Computing resources will be budgeted to reflect this. This can be changed via the DT_NPROC variable in run.000.prepare_env.sh."

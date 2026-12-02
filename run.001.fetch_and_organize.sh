@@ -16,10 +16,11 @@
 
 rootdir=${DT_MAINDIR}
 sysdir=${DT_SYSDIR}
-paramdir="${rootdir}/zzz.parameters/"
+paramdir="${rootdir}/zzz.parameters"
 scriptdir="${rootdir}/zzz.scripts"
 DT_PREF="DT${DT_MODE}"
 DT_FILE="${DT_PREF}.tar.gz"
+DOCKHOME=${DT_DOCKHOME}
 
 if [ ! -e ${rootdir}/${DT_FILE} ]; then 
 	echo -e "\nFetching files (speed may vary depending on internet connection)\n"
@@ -61,6 +62,7 @@ done < ${rootdir}/${DT_PREF}/params/system_list.txt
 
 mkdir ${paramdir}
 cp ${rootdir}/${DT_PREF}/params/* ${paramdir}/
+cp ${DOCKHOME}/parameters/vdw_de_novo.defn ${paramdir}/
 
 
 echo -e "Cleaning up workspace...\n"
@@ -72,4 +74,4 @@ mv ${rootdir}/${DT_FILE} ${rootdir}/trash
 echo -e "Done!\n"
 echo -e "All system files are located in ./`realpath --relative-to=./ ${sysdir}`\n"
 echo -e "Temporary files have been moved to ./`realpath --relative-to=./ ${rootdir}/trash` and can be removed if needed\n" 
-echo -e "Next step is run.002.generate_grids.sh\n"
+echo -e "Next step is run.002a.generate_fraglib.sh and run.002b.generate_grids.sh\n"
