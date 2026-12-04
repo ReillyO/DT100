@@ -15,7 +15,7 @@ perf_options = ["PerfectID", "UniqPoseID", "BuiltPoseID", "BuiltChemID", "BuiltF
 # judge performance for the system
 # ASSUMES THAT the tan_list and rmsd_list are in the same order/length 
 def performance_string_from_lists(tan_list, rmsd_list):
-    if rmsd_list[0] == 12345678: return "Incomplete"
+    if rmsd_list[0] == -1000: return "Incomplete"
     if tan_list[0] == 1.0 and rmsd_list[0] < 2.0: return "PerfectID"
     found_built = False
     match_count = 0

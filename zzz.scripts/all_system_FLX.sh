@@ -30,8 +30,8 @@ nrun=1
 # loop reads systems from system_list.txt in $dtparamdir
 while read system; do
 	# move to system directory and copy in pertinent files
-	mkdir ${sysdir}/${system}/003.pose_rep_${label}/
-	cd ${sysdir}/${system}/003.pose_rep_${label}/
+	mkdir ${sysdir}/${system}/003.FDPR_${label}/
+	cd ${sysdir}/${system}/003.FDPR_${label}/
 	cp ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2 ./
 	cp ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
 	cp ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
@@ -137,7 +137,7 @@ wait
 
 # clean up trial directories by removing param and system files
 while read sys; do
-	cd ${sysdir}/${sys}/003.pose_rep_${label}/
+	cd ${sysdir}/${sys}/003.FDPR_${label}/
 	rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
 	cd ${sysdir}
 done < ${dtparamdir}/system_list.txt

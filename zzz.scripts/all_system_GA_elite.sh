@@ -34,7 +34,7 @@ nrun=1
 # loop reads systems from system_list.txt in parameters
 while read system; do
 	# move to system directory and copy in pertinent files
-	cd ${sysdir}/${system}/003.GA_fl_${label}/
+	cd ${sysdir}/${system}/003.GAFL_${label}/
 
 	cp ${dockparamdir}/vdw_AMBER_parm99.defn ./vdw.defn
 	cp ${dockparamdir}/flex.defn ./flex.defn
@@ -233,7 +233,7 @@ wait
 
 # clean up extraneous parameter and system files
 while read system; do
-	cd ${sysdir}/${system}/003.GA_fl_${label}/
+	cd ${sysdir}/${system}/003.GAFL_${label}/
 	rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
 	cd ${sysdir}
 done < ${dtparamdir}/system_list.txt

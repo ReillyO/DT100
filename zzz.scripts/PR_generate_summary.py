@@ -11,7 +11,7 @@ from collections import defaultdict
 
 def performance_string_from_list(rmsd_list):
     if rmsd_list[0] < 2.0: return "Success"
-    elif rmsd_list[0] == 123456789.0: return "No Poses Generated"
+    elif rmsd_list[0] == 1000.0: return "No Poses Generated"
     for rmsd in rmsd_list:
         if rmsd < 2.0: return "Scoring Fail"
     return "Sampling Fail"
@@ -39,27 +39,13 @@ current_expt = ""
 
 # read in RMSDs for each test case from dump file
 # note if no RMSDs were found, usually indicating a failure/error
-with open(in_file, 'r') as rmsd_file:
-    rmsd_list = []
-    for line in rmsd_file.readlines():
-        if "SYSTEM" in line and expt_count > 0:
-            if len(rmsd_list) == 0: 
-                print("NO RMSDS FOUND FOR EXPT " + current_expt)
-                rmsd_list = [123456789.0]
-            case_rmsd_dict[current_expt] = rmsd_list
-            rmsd_list = []
-            current_expt = line.split("SYSTEM: ")[1].strip()
-            expt_count += 1
-        elif "SYSTEM" in line:
-            current_expt = line.split("SYSTEM: ")[1].strip()
-            expt_count += 1
-        else:
-            rmsd_list.append(float(line))
-    if len(rmsd_list) == 0:
-        print("NO RMSDS FOUND FOR EXPT " + current_expt)
-        rmsd_list = [123456789.0]
-    case_rmsd_dict[current_expt] = rmsd_list
-    rmsd_list = []
+with open(in_file, 'r') as f:
+    for line in f.readlines():
+        linelist = line.split(",")
+        case = linelist[0].strip()
+        case_rmsd_dict[case] = [float(x.strip()) for x in linelist[1:]]
+        sys = case.split("_")[0].strip()
+        expt_count += 1
 
 # per-system, -experiment, and -case performance dictionaries
 sys_perf_dict = defaultdict(list) # "AAAA" : [SF, S, S, S...]

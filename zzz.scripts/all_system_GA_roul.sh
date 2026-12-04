@@ -34,9 +34,9 @@ verbose="false"
 # loop reads systems from system_list.txt in parameters
 while read system; do
 	# move to system directory and copy in pertinent files
-	if [ -e ${sysdir}/${system}/003.GA_fl_${label}/ ]; then rm -r ${sysdir}/${system}/003.GA_fl_${label}/; fi
-	mkdir ${sysdir}/${system}/003.GA_fl_${label}/
-	cd ${sysdir}/${system}/003.GA_fl_${label}/
+	if [ -e ${sysdir}/${system}/003.GAFL_${label}/ ]; then rm -r ${sysdir}/${system}/003.GAFL_${label}/; fi
+	mkdir ${sysdir}/${system}/003.GAFL_${label}/
+	cd ${sysdir}/${system}/003.GAFL_${label}/
 	cp ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2 ./
 	cp ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
 	cp ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
@@ -256,7 +256,7 @@ wait
 # run through the generated molecules and exclude any parent
 # molecules present from generation 0
 while read system; do
-	cd ${sysdir}/${system}/003.GA_fl_${label}/
+	cd ${sysdir}/${system}/003.GAFL_${label}/
 	# check for parent
 	grep "Name" ${system}_GA_roul.restart0010.mol2 > TMP_names.txt
 	i=0
