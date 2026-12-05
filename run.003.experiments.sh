@@ -65,10 +65,13 @@ fi # end GAFL
 	
 if [[ ${DT_MODE} =~ "DNFL" ]]; then
 	
-	echo "DNFL is under construction!"
 	echo "`date`"
-	exit
-	# insert Di's code here
+
+	for seed in "${random_seeds[@]}"; do
+                echo "Running seed ${seed}"
+                bash ${scriptdir}/all_system_DN.sh "seed${seed}" ${seed}
+                wait
+        done
 
 	echo "Finished DNFL run."
 	echo "`date`"
