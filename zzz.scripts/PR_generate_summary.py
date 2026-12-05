@@ -11,7 +11,7 @@ from collections import defaultdict
 
 def performance_string_from_list(rmsd_list):
     if rmsd_list[0] < 2.0: return "Success"
-    elif rmsd_list[0] == 1000.0: return "No Poses Generated"
+    elif rmsd_list[0] == 12345678: return "No Poses Generated"
     for rmsd in rmsd_list:
         if rmsd < 2.0: return "Scoring Fail"
     return "Sampling Fail"

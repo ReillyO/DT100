@@ -18,15 +18,15 @@ mkdir ${anldir}
 
 
 if [[ ${DT_MODE} =~ "GAFL" ]]; then
-	bash ${scriptdir}/run_FL_analysis.sh "GAFL" "GA_elite.restart0010.mol2"
+	bash ${scriptdir}/FL_analysis.sh "GAFL" "GA_elite.restart0010.mol2"
 fi
 
 if [[ ${DT_MODE} =~ "DNFL" ]]; then
-	bash ${scriptdir}/run_FL_analysis.sh "DNFL" "output_completed.mol2"
+	bash ${scriptdir}/FL_analysis.sh "DNFL" "output_completed.mol2"
 fi
 
 if [[ ${DT_MODE} =~ "FDPR" ]]; then
-	bash ${scriptdir}/run_PR_analysis.sh "FDPR" "out_conformers.mol2"
+	bash ${scriptdir}/PR_analysis.sh "FDPR" "out_conformers.mol2"
 fi
 
 echo "Done! Provided summaries are printed to files with suffix _Performance_Summary.txt."

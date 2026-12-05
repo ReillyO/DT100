@@ -2,8 +2,8 @@ import os, sys
 from collections import defaultdict
 
 # Accepts 
-#  - a file of Tanimoto similarities 
 #  - a file of RMSDs 
+#  - a file of Tanimoto similarities 
 #  - a reference file OR the keyword "GENERATE_REFERENCE"
 #  - a prefix for the output
 # and passes judgement
@@ -15,7 +15,7 @@ perf_options = ["PerfectID", "UniqPoseID", "BuiltPoseID", "BuiltChemID", "BuiltF
 # judge performance for the system
 # ASSUMES THAT the tan_list and rmsd_list are in the same order/length 
 def performance_string_from_lists(tan_list, rmsd_list):
-    if rmsd_list[0] == -1000: return "Incomplete"
+    if rmsd_list[0] == 12345678: return "Incomplete"
     if tan_list[0] == 1.0 and rmsd_list[0] < 2.0: return "PerfectID"
     found_built = False
     match_count = 0
@@ -31,8 +31,8 @@ def performance_string_from_lists(tan_list, rmsd_list):
 
 # read in requisite files
 try: 
-    tanfile = sys.argv[1]
-    rmsdfile = sys.argv[2]
+    rmsdfile = sys.argv[1]
+    tanfile = sys.argv[2]
     reffile = sys.argv[3]
     outpref = sys.argv[4]
 except:
@@ -169,7 +169,7 @@ if reffile != "GENERATE_REFERENCE":
     output.append(f"Improved: +{total_improve}")
     output.append(f"Declined: -{total_decline}")
     d = total_improve - total_decline
-    output.append(f"Net:      {'-' if d < 0 else '+'}{net_diff}")
+    output.append(f"Net:      {'' if d < 0 else '+'}{net_diff}")
     
     # per-seed numbers for each performance category
     output.append("")

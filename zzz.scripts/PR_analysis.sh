@@ -32,7 +32,7 @@ while read system; do
 		grep "RMSDh" ${dir}/${system}.*out_conformers.mol2 >> ${rawfile}
 		sed -i "s/########## *HA_RMSDh: *//g" ${rawfile}
 		len=`wc -l ${rawfile}`
-		if ((len == 1)); then echo "1000.0" >> ${rawfile}; fi
+		if ((len == 1)); then echo "12345678" >> ${rawfile}; fi
 		perl -0pe 's/\n(?!$)/,/g' ${rawfile} >> ${rmsd_dump_file}
 		rm ${rawfile}
 	done
