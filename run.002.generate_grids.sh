@@ -49,7 +49,6 @@ while read system; do
 	cd ${sysdir}/${system}/002.grid_gen/
 	
 	
-	
 	### Make sure the receptor and spheres are present
 	if [ ! -s  ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ];then
 		echo "Missing ${system}.rec.clean.mol2. Skipping..."
@@ -62,14 +61,13 @@ while read system; do
 	fi
 	
 	
-	
 	### Copy system files here
-	cp ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
-	cp ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
+	ln ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
+	ln ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
 	
 	# Parameter files	
-	cp ${dockparamdir}/vdw_AMBER_parm99.defn ./vdw.defn
-	cp ${dockparamdir}/chem.defn ./chem.defn
+	ln ${dockparamdir}/vdw_AMBER_parm99.defn ./vdw.defn
+	ln ${dockparamdir}/chem.defn ./chem.defn
 	
 	
 	### Construct box.pdb centered on spheres
@@ -115,12 +113,6 @@ EOF
 	##################################################
 	# command:
 	${dockbin}/grid -v -i grid.in -o grid.out & 
-	
-	rm -f ./${system}.rec.clean.mol2 
-	rm -f ./${system}.rec.clust.close.sph 
-
-	rm -f ./vdw.defn
-        rm -f ./chem.defn
 	
 	cd ${sysdir}
 
