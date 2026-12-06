@@ -7,10 +7,11 @@
 # if it is (reconstructed or original)
 
 # ARGUMENTS:
+#  - trial label (ex. seed1)
 #  - simplex random seed (ex. 1)
 
 # sample usage:
-# bash all_system_FLX.sh 1
+# bash all_system_FLX.sh "seed1" 1
 
 
 ### Set some paths
@@ -37,13 +38,9 @@ while read system; do
 	if [ -e ${sysdir}/${system}/003.GAFL_${label}/ ]; then rm -r ${sysdir}/${system}/003.GAFL_${label}/; fi
 	mkdir ${sysdir}/${system}/003.GAFL_${label}/
 	cd ${sysdir}/${system}/003.GAFL_${label}/
-	cp ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2 ./
-	cp ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
-	cp ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
-
-	cp ${dockparamdir}/vdw_AMBER_parm99.defn ./vdw.defn
-	cp ${dockparamdir}/flex.defn ./flex.defn
-	cp ${dockparamdir}/flex_drive.tbl ./flex_drive.tbl
+	ln ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2 ./
+	ln ${sysdir}/${system}/001.files/${system}.rec.clean.mol2 ./
+	ln ${sysdir}/${system}/001.files/${system}.rec.clust.close.sph ./
 
 	# do a quick DOCK in-and-out to give the ligand a proper header
 	cat > calc_stats.in << EOF
@@ -71,9 +68,9 @@ orient_ligand                                                no
 bump_filter                                                  no
 score_molecules                                              no
 atom_model                                                   all
-vdw_defn_file                                                vdw.defn
-flex_defn_file                                               flex.defn
-flex_drive_file                                              flex_drive.tbl
+vdw_defn_file                                                ${dockparamdir}/vdw_AMBER_parm99.defn
+flex_defn_file                                               ${dockparamdir}/flex.defn
+flex_drive_file                                              ${dockparamdir}/flex_drive.tbl
 ligand_outfile_prefix                                        ${system}_lig_stat
 write_mol_solvation                                          no
 write_orientations                                           no
@@ -227,9 +224,9 @@ simplex_final_min                                            no
 simplex_random_seed                                          ${seed}
 simplex_restraint_min                                        no
 atom_model                                                   all
-vdw_defn_file                                                vdw.defn
-flex_defn_file                                               flex.defn
-flex_drive_file                                              flex_drive.tbl
+vdw_defn_file                                                ${dockparamdir}/vdw_de_novo.defn
+flex_defn_file                                               ${dockparamdir}/flex.defn
+flex_drive_file                                              ${dockparamdir}/flex_drive.tbl
 EOF
 ################################################################################
 
@@ -279,7 +276,6 @@ while read system; do
 
 	rm TMP_names.txt 
 
-	rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
 	cd ${sysdir}
 done < ${dtparamdir}/system_list.txt
 

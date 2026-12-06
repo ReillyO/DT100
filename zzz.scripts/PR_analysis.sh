@@ -29,24 +29,23 @@ while read system; do
 
 	for dir in `ls -d 003.${dtpref}*`; do
 		echo -n "${system}_${dir//003.${dtpref}_/}," >> ${rawfile}
-		grep "RMSDh" ${dir}/${system}.*out_conformers.mol2 >> ${rawfile}
+		grep "RMSDh" ${dir}/${system}.*${out_mol2} >> ${rawfile}
 		sed -i "s/########## *HA_RMSDh: *//g" ${rawfile}
-		len=`wc -l ${rawfile}`
+		len=`wc -l < ${rawfile}`
 		if ((len == 1)); then echo "12345678" >> ${rawfile}; fi
 		perl -0pe 's/\n(?!$)/,/g' ${rawfile} >> ${rmsd_dump_file}
 		rm ${rawfile}
 	done
 
-done < ${paramdir}/system_list.txt
+done < ${dtparamdir}/system_list.txt
 
 out_prefix=${rootdir}/${dtpref}
-ref_file=${paramdir}/ref_${dtpref}_Performance_Summary.txt
+ref_file=${dtparamdir}/ref_${dtpref}_Performance_Summary.txt
 
 
 echo "Analyzing RMSDs..."
 
-# python3  generate_summary.py                RMSDfile        OutPrefix            ReferenceFile
-python3 ${scriptdir}/PR_generate_summary.py  ${rmsd_dump_file} ${out_prefix} `realpath --relative-to=./ ${ref_file}`
+python3 ${scriptdir}/PR_generate_summary.py  ${rmsd_dump_file} ${ref_file} ${out_prefix}
 
 if [ -s ${anldir} ]; then rm -r ${anldir}; fi
 mkdir ${anldir}

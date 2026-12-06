@@ -31,11 +31,9 @@ nrun=1
 
 while read system; do
 
-    cd ${sysdir}/${system}/003.DNFL_seed${label}/
-
-    cp ${dockparamdir}/vdw_de_novo.defn ./vdw.defn
-    cp ${dockparamdir}/flex.defn ./flex.defn
-    cp ${dockparamdir}/flex_drive.tbl ./flex_drive.tbl
+    if [ -s ${sysdir}/${system}/003.DNFL_${label}/ ]; then rm -r ${sysdir}/${system}/003.DNFL_${label}/; fi
+    mkdir ${sysdir}/${system}/003.DNFL_${label}/
+    cd ${sysdir}/${system}/003.DNFL_${label}/
 
 
 # do a quick DOCK in-and-out to give the ligand a proper header
@@ -64,9 +62,9 @@ orient_ligand                                                no
 bump_filter                                                  no
 score_molecules                                              no
 atom_model                                                   all
-vdw_defn_file                                                vdw.defn
-flex_defn_file                                               flex.defn
-flex_drive_file                                              flex_drive.tbl
+vdw_defn_file                                                ${dockparamdir}/vdw_AMBER_parm99.defn
+flex_defn_file                                               ${dockparamdir}/flex.defn
+flex_drive_file                                              ${dockparamdir}/flex_drive.tbl
 ligand_outfile_prefix                                        ${system}_lig_stat
 write_mol_solvation                                          no
 write_orientations                                           no
@@ -76,7 +74,7 @@ score_threshold                                              100.0
 rank_ligands                                                 no
 EOF
 
-    ${dockdir}/dock6 -i calc_stats.in -o calc_stats.out
+    ${dockbin}/dock6 -i calc_stats.in -o calc_stats.out
 
     # extract relevant crystal ligand parameters and if they are outside the standard ranges, update
     dn_constraint_upper_mol_wt="500.0"
@@ -125,11 +123,11 @@ EOF
 ########################################################################################
     cat > dn.in<<EOF
 conformer_search_type					denovo
-dn_fraglib_scaffold_file				${sysdir}/${system}/000.fraglib/${system}_fraglib_scaffold.mol2
-dn_fraglib_linker_file					${sysdir}/${system}/000.fraglib/${system}_fraglib_linker.mol2
-dn_fraglib_sidechain_file				${sysdir}/${system}/000.fraglib/${system}_fraglib_sidechain.mol2
+dn_fraglib_scaffold_file				${sysdir}/${system}/003.fraglib/fraglib_scaffold.mol2
+dn_fraglib_linker_file					${sysdir}/${system}/003.fraglib/fraglib_linker.mol2
+dn_fraglib_sidechain_file				${sysdir}/${system}/003.fraglib/fraglib_sidechain.mol2
 dn_user_specified_anchor				no
-dn_torenv_table						${sysdir}/${system}/000.fraglib/${system}_fraglib_torenv.dat
+dn_torenv_table						${sysdir}/${system}/003.fraglib/fraglib_torenv.dat
 dn_bias_torsions					no
 dn_name_identifier					generic
 dn_sampling_method					graph
@@ -200,14 +198,14 @@ simplex_final_min					no
 simplex_random_seed					1
 simplex_restraint_min					no
 atom_model						all
-vdw_defn_file						${paramdir}/vdw_de_novo.defn
-flex_defn_file						${paramdir}/flex.defn
-flex_drive_file						${paramdir}/flex_drive.tbl
+vdw_defn_file						${dockparamdir}/vdw_de_novo.defn
+flex_defn_file						${dockparamdir}/flex.defn
+flex_drive_file						${dockparamdir}/flex_drive.tbl
 EOF
 ################################################################################
  
     # run DOCK as background process
-    ${dockdir}/dock6 -i dn.in -o dn.out &	
+    ${dockbin}/dock6 -i dn.in -o dn.out &	
     
     cd ${sysdir}
 
@@ -227,8 +225,8 @@ wait
 
 while read sys; do
     cd ${sysdir}/${sys}/003.DNFL_seed${label}/
-    rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
+    rm -f ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
     cd ${sysdir}
-done < ${paramdir}/system_list.txt
+done < ${dtparamdir}/system_list.txt
 
 wait

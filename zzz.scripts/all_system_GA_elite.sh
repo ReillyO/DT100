@@ -69,9 +69,9 @@ orient_ligand                                                no
 bump_filter                                                  no
 score_molecules                                              no
 atom_model                                                   all
-vdw_defn_file                                                vdw.defn
-flex_defn_file                                               flex.defn
-flex_drive_file                                              flex_drive.tbl
+vdw_defn_file                                                ${dockparamdir}/vdw_AMBER_parm99.defn
+flex_defn_file                                               ${dockparamdir}/flex.defn
+flex_drive_file                                              ${dockparamdir}/flex_drive.tbl
 ligand_outfile_prefix                                        ${system}_lig_stat
 write_mol_solvation                                          no
 write_orientations                                           no
@@ -135,10 +135,10 @@ EOF
 conformer_search_type                                        genetic
 ga_molecule_file                                             ${system}_GA_roul.gen10_processed.mol2 
 ga_utilities                                                 no
-ga_fraglib_scaffold_file                                     ${sysdir}/${system}/003.fraglib/GA_scaffold.mol2
-ga_fraglib_linker_file                                       ${sysdir}/${system}/003.fraglib/GA_sidechain.mol2
-ga_fraglib_sidechain_file                                    ${sysdir}/${system}/003.fraglib/GA_linker.mol2
-ga_torenv_table                                              ${sysdir}/${system}/003.fraglib/GA_torenv.dat
+ga_fraglib_scaffold_file                                     ${sysdir}/${system}/003.fraglib/fraglib_scaffold.mol2
+ga_fraglib_linker_file                                       ${sysdir}/${system}/003.fraglib/fraglib_sidechain.mol2
+ga_fraglib_sidechain_file                                    ${sysdir}/${system}/003.fraglib/fraglib_linker.mol2
+ga_torenv_table                                              ${sysdir}/${system}/003.fraglib/fraglib_torenv.dat
 ga_max_generations                                           10
 ga_xover_on                                                  no
 ga_bond_tolerance                                            0.5
@@ -207,9 +207,9 @@ simplex_final_min                                            no
 simplex_random_seed                                          ${seed}
 simplex_restraint_min                                        no
 atom_model                                                   all
-vdw_defn_file                                                vdw.defn
-flex_defn_file                                               flex.defn
-flex_drive_file                                              flex_drive.tbl
+vdw_defn_file                                                ${dockparamdir}/vdw_AMBER_parm99.defn
+flex_defn_file                                               ${dockparamdir}/flex.defn
+flex_drive_file                                              ${dockparamdir}/flex_drive.tbl
 EOF
 ################################################################################
 	
