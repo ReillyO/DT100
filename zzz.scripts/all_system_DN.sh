@@ -35,12 +35,13 @@ while read system; do
     mkdir ${sysdir}/${system}/003.DNFL_${label}/
     cd ${sysdir}/${system}/003.DNFL_${label}/
 
+    ln ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2 ./
 
 # do a quick DOCK in-and-out to give the ligand a proper header
 	cat > calc_stats.in << EOF
 conformer_search_type                                        rigid
 use_internal_energy                                          no
-ligand_atom_file                                             ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2
+ligand_atom_file                                             ${system}.lig.am1bcc.mol2
 limit_max_ligands                                            no
 skip_molecule                                                no
 read_mol_solvation                                           no
@@ -111,9 +112,16 @@ EOF
         dn_constraint_H_don=${stat}
     fi
 
-    grep "Formal_Charge:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt; 
-    sed -i "s/#* *Formal_Charge: *//g" TMP_stat.txt
+    # backwards compatibility       
+    if grep -q "FC_Rounded" ${system}_lig_stat_scored.mol2; then
+        grep "FC_Rounded:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt;
+        sed -i "s/#* *FC_Rounded: *//g" TMP_stat.txt
+    else
+        grep "Formal_Charge:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt;
+        sed -i "s/#* *Formal_Charge: *//g" TMP_stat.txt
+    fi
     stat=`cat TMP_stat.txt`
+    stat=${stat//-/} # absolute value
     if (( $(echo "${stat} > ${dn_constraint_formal_charge}" | bc -l) )); then
         dn_constraint_formal_charge=${stat}
     fi

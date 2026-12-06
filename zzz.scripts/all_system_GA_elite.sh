@@ -36,11 +36,6 @@ while read system; do
 	# move to system directory and copy in pertinent files
 	cd ${sysdir}/${system}/003.GAFL_${label}/
 
-	cp ${dockparamdir}/vdw_AMBER_parm99.defn ./vdw.defn
-	cp ${dockparamdir}/flex.defn ./flex.defn
-	cp ${dockparamdir}/flex_drive.tbl ./flex_drive.tbl
-
-
 	# do a quick DOCK in-and-out to give the ligand a proper header which
 	# will be used to search for any ligands identical to the crystal and 
 	# to determine if new upper bounds need to be set for the run
@@ -118,8 +113,15 @@ EOF
                 ga_constraint_H_don=${stat}
         fi
 
-	grep "Formal_Charge:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt; 
-	sed -i "s/#* *Formal_Charge: *//g" TMP_stat.txt
+	
+	# backwards compatibility       
+        if grep -q "FC_Rounded" ${system}_lig_stat_scored.mol2; then
+                grep "FC_Rounded:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt;
+                sed -i "s/#* *FC_Rounded: *//g" TMP_stat.txt
+        else
+                grep "Formal_Charge:" ${system}_lig_stat_scored.mol2 > TMP_stat.txt;
+                sed -i "s/#* *Formal_Charge: *//g" TMP_stat.txt
+        fi	
 	stat=`cat TMP_stat.txt`
 	stat=${stat//-/} # absolute value
         if (( $(echo "${stat} > ${ga_constraint_formal_charge}" | bc -l) )); then
@@ -234,7 +236,6 @@ wait
 # clean up extraneous parameter and system files
 while read system; do
 	cd ${sysdir}/${system}/003.GAFL_${label}/
-	rm -f vdw.defn flex.defn flex_drive.tbl ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
 	cd ${sysdir}
 done < ${dtparamdir}/system_list.txt
 
