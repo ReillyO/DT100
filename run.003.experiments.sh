@@ -39,7 +39,7 @@ if [[ ${DT_MODE} =~ "GAFL" ]]; then
 	echo "Generating focused fragment libraries for all systems..."
 	echo "`date`"
 	# for all systems, run through and create the fragment libraries
-	# generally a fast step
+	# generally a fast step so duplicate is ok
 	bash ${scriptdir}/FL_gen_fraglib.sh
 	
 	echo "Running Roulette shuffle and Elitism for all systems..."
@@ -67,6 +67,12 @@ if [[ ${DT_MODE} =~ "DNFL" ]]; then
 	
 	echo "`date`"
 
+	echo "Generating focused fragment libraries for all systems..."
+	echo "`date`"
+	# for all systems, run through and create the fragment libraries
+	# generally a fast step so duplicate is OK
+	bash ${scriptdir}/FL_gen_fraglib.sh
+	
 	for seed in "${random_seeds[@]}"; do
                 echo "Running seed ${seed}"
                 bash ${scriptdir}/all_system_DN.sh "seed${seed}" ${seed}
