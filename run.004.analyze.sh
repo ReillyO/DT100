@@ -18,14 +18,17 @@ mkdir ${anldir}
 
 
 if [[ ${DT_MODE} =~ "GAFL" ]]; then
+	echo "GAFL analysis"
 	bash ${scriptdir}/FL_analysis.sh "GAFL" "GA_elite.restart0010.mol2"
 fi
 
 if [[ ${DT_MODE} =~ "DNFL" ]]; then
-	bash ${scriptdir}/FL_analysis.sh "DNFL" "output_completed.mol2"
+	echo "DNFL analysis"
+	bash ${scriptdir}/FL_analysis.sh "DNFL" "out.completed.denovo_build.mol2"
 fi
 
 if [[ ${DT_MODE} =~ "FDPR" ]]; then
+	echo "FDPR analysis"
 	bash ${scriptdir}/PR_analysis.sh "FDPR" "out_conformers.mol2"
 fi
 
