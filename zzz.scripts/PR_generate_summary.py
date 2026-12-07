@@ -9,12 +9,14 @@ from collections import defaultdict
 # Generates a performance summary for a PR experiment based on reported
 # RMSDs for each case
 
+perf_options = ["Success", "Scoring Fail", "Sampling Fail", "No Poses Generated"]
+
 def performance_string_from_list(rmsd_list):
-    if rmsd_list[0] < 2.0: return "Success"
-    elif rmsd_list[0] == 12345678: return "No Poses Generated"
+    if rmsd_list[0] < 2.0: return perf_options[0]
+    elif rmsd_list[0] == 12345678: return perf_options[3]
     for rmsd in rmsd_list:
-        if rmsd < 2.0: return "Scoring Fail"
-    return "Sampling Fail"
+        if rmsd < 2.0: return perf_options[1]
+    return perf_options[2]
 
 def aworsethanb(perf1, perf2):
     return (perf2 == "Success" and (perf1 == "Scoring Fail" or perf1 == "Sampling Fail")) or (perf2 == "Scoring Fail" and perf1 == "Sampling Fail")
@@ -141,9 +143,9 @@ with open(ref_file, 'r') as f:
             ref_expt, vals = line.rsplit(":", 1)
             vals = vals.split(", ")
             ref_expt = ref_expt.strip()
-            for i in range(len(vals)):
-                vals[i] = vals[i].strip()
-            ref_expt_num_dict[ref_expt] = vals
+#            for i in range(len(vals)):
+#                vals[i] = vals[i].strip()
+#            ref_expt_num_dict[ref_expt] = vals
             ref_expts.append(ref_expt)
         elif state == "Fails": # case fails in the reference file
             ref_case, ref_result = line.rsplit(":", 1)
@@ -153,6 +155,23 @@ with open(ref_file, 'r') as f:
             state = "Expts"
         elif "Failures" in line:
             state = "Fails"
+
+# get reference numbers pertinent to this run specifically so that 
+# f'rexample the 1244 results aren't reported for 100 etc
+for expt in expt_perf_dict:
+    ref_expt_num_dict[expt] = [0] * 4
+
+for case in case_perf_dict:
+    found = False
+    if case in ref_case_fails_dict:
+        sys, expt = case.split("_")
+        for i in range(0, len(perf_options)):
+            if ref_case_fails_dict[case] == perf_options[i]:
+                found = True
+                ref_expt_num_dict[expt][i] += 1
+    if not found:
+        ref_expt_num_dict[expt][0] += 1
+
 
 changed_fails = 0
 changed_successes = 0
@@ -219,15 +238,15 @@ if out_prefix != "GENERATE_REFERENCE":
 	    to_add = ""
 	    to_add += expt.ljust(6) + ": "
 	    tot_expt_sys = sum(expt_dict[expt])
-	    if expt in ref_expts: tot_ref_sys = sum(int(x) for x in ref_expt_num_dict[expt])
+	    if expt in ref_expts: tot_ref_sys = sum(ref_expt_num_dict[expt])
 	    for i in range(4):
 	        if expt in ref_expts:
-	            to_add += "".join([str(expt_dict[expt][i]), "(", ref_expt_num_dict[expt][i], ")"]).rjust(8) + ", "
-	            result_diff[i] += (expt_dict[expt][i] - int(ref_expt_num_dict[expt][i]))
+	            to_add += "".join([str(expt_dict[expt][i]), "(", str(ref_expt_num_dict[expt][i]), ")"]).rjust(8) + ", "
+	            result_diff[i] += (expt_dict[expt][i] - ref_expt_num_dict[expt][i])
 	        else: 
 	            to_add += "".join([str(expt_dict[expt][i]), "( )"]).rjust(8) + ", "
 	    if expt in ref_expts: to_add += "".join([str(round(expt_dict[expt][0]/tot_expt_sys, 3)),"(",
-	                                                 str(round(int(ref_expt_num_dict[expt][0])/tot_ref_sys, 3)) + ")"]).rjust(10) + "\n"
+	                                                 str(round(ref_expt_num_dict[expt][0]/tot_ref_sys, 3)) + ")"]).rjust(10) + "\n"
 	    output.append(to_add)
 	output.append("")
 	output.append("Change: " + ", ".join(str(x if x <= 0 else "+"+str(x)).rjust(8) for x in result_diff))
@@ -284,15 +303,15 @@ else: # generating a reference file
         to_add = ""
         to_add += expt.ljust(6) + ": "
         tot_expt_sys = sum(expt_dict[expt])
-        if expt in ref_expts: tot_ref_sys = sum(int(x) for x in ref_expt_num_dict[expt])
+        if expt in ref_expts: tot_ref_sys = sum(ref_expt_num_dict[expt])
         for i in range(4):
             if expt in ref_expts:
-                to_add += "".join([str(expt_dict[expt][i]), "(", ref_expt_num_dict[expt][i], ")"]).rjust(8) + ", "
-                result_diff[i] += (expt_dict[expt][i] - int(ref_expt_num_dict[expt][i]))
+                to_add += "".join([str(expt_dict[expt][i]), "(", str(ref_expt_num_dict[expt][i]), ")"]).rjust(8) + ", "
+                result_diff[i] += (expt_dict[expt][i] - ref_expt_num_dict[expt][i])
             else:
                 to_add += "".join([str(expt_dict[expt][i]), "( )"]).rjust(8) + ", "
         if expt in ref_expts: to_add += "".join([str(round(expt_dict[expt][0]/tot_expt_sys, 3)),"(",
-                                                     str(round(int(ref_expt_num_dict[expt][0])/tot_ref_sys, 3)) + ")"]).rjust(10) + "\n"
+                                                     str(round(ref_expt_num_dict[expt][0]/tot_ref_sys, 3)) + ")"]).rjust(10) + "\n"
         output.append(to_add)
 
     # test-specific failures

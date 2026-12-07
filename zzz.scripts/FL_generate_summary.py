@@ -127,19 +127,18 @@ if reffile != "GENERATE_REFERENCE":
     # (across all seeds)
     stat_diffs = [0] * len(perf_options)
 
-    # find seeds not present in reference and calculate stat_diffs 
-    for seed in seeds: 
-        if seed not in ref_seeds: non_ref_seeds.append(seed); continue
-        for opt in range(0, len(perf_options)):
-            stat_diffs[opt] += stats[seed][opt] - ref_stats[seed][opt]
-
     # run through all performances, compare to reference, and increment counters
     # if a difference is found
     total_improve = 0
     total_decline = 0
     net_diff = 0
+    pertinent_ref_cases = defaultdict(list)
+    for seed in seeds:
+        pertinent_ref_cases[seed] = [0] * len(perf_options)
+
     for case in perf_dict:
         seed = int(case.split("_")[1].strip("seed"))
+        found = False
         if case in ref_perf_dict and perf_dict[case] != ref_perf_dict[case]:
             if perf_options.index(perf_dict[case]) > perf_options.index(ref_perf_dict[case]):
                 total_decline += 1; net_diff -= 1
@@ -147,6 +146,23 @@ if reffile != "GENERATE_REFERENCE":
                 total_improve += 1; net_diff += 1
         elif seed in ref_seeds and perf_dict[case] != ref_perf_dict[case] and perf_dict[case] != perf_options[0]:
             total_decline += 1; net_diff -= 1
+
+        found = False
+        if case in ref_perf_dict:
+            for i in range(0, len(perf_options)):
+                if ref_perf_dict[case] == perf_options[i]:
+                    pertinent_ref_cases[seed][i] += 1
+                    found = True
+        if not found:
+            pertinent_ref_cases[seed][0] += 1
+
+    print(pertinent_ref_cases)
+
+    # find seeds not present in reference and calculate stat_diffs 
+    for seed in seeds: 
+        if seed not in ref_seeds: non_ref_seeds.append(seed); continue
+        for opt in range(0, len(perf_options)):
+            stat_diffs[opt] += stats[seed][opt] - pertinent_ref_cases[seed][opt]
 
     # MAIN OUTPUT   
  
@@ -181,7 +197,7 @@ if reffile != "GENERATE_REFERENCE":
         stat_line = stat_line.rjust(7) + ":"                                                 #   seedX:
         for opt in range(0, len(perf_options)):
             if seed in ref_seeds:                                                            #   seedX: aa(aa), [...]
-                tmp_field = str(stats[seed][opt]) + "(" + str(ref_stats[seed][opt]) + ")"
+                tmp_field = str(stats[seed][opt]) + "(" + str(pertinent_ref_cases[seed][opt]) + ")"
             else: tmp_field = str(stats[seed][opt]) + "()"
             stat_line += tmp_field.rjust(11) + ","
         stat_line = stat_line.rsplit(",", 1)[0]
