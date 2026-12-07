@@ -232,7 +232,7 @@ done < ${dtparamdir}/system_list.txt
 wait
 
 while read sys; do
-    cd ${sysdir}/${sys}/003.DNFL_seed${label}/
+    cd ${sysdir}/${sys}/003.DNFL_${label}/
     rm -f ${system}.lig.am1bcc.mol2 ${system}.rec.clean.mol2 ${system}.rec.clust.close.sph
     cd ${sysdir}
 done < ${dtparamdir}/system_list.txt

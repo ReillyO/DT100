@@ -30,7 +30,6 @@ while read system; do
         if [ ! -e ${sysdir}/${system}/003.${dtpref}_seed${seed} ]; then continue; fi
 
 		seedlabel="seed${seed}"
-
 		if [ ! -s ${sysdir}/${system}/003.${dtpref}_seed${seed}/${system}_${out_mol2} ]; then
 			echo "${system}_${seedlabel} incomplete"
 			echo "${system}_${seedlabel},12345678" >> ${rmsd_dump_file}
