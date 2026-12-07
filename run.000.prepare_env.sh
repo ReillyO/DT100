@@ -19,7 +19,7 @@
 # Multiple modes can be selected by separating each mode by an underscore
 # For example, DT_MODE="DNFL_GAFL" to run both DN and GA focused-library tests
 
-export DT_MODE="FDPR"
+export DT_MODE="DNFL"
 
 # DT_SYS options:
 #
@@ -30,22 +30,22 @@ export DT_MODE="FDPR"
 #   1244: the 1,244 systems in the SB2025 test set (intensive)
 #
 
-export DT_SYS="100R"
+export DT_SYS="1244"
 
 # Series of random seeds to use in runs (space-separated)
-export DT_SEEDS="1 2 4"
+export DT_SEEDS="1 2 3 4 5 6 7 8 9 10"
 
 # Directory where results will be provided
-export DT_MAINDIR="/absolute/path/to/directory/for/testset/"
+export DT_MAINDIR="/gpfs/projects/rizzo/ooreilly/active/DT100/trials/dev/v2.0.1/"
 
 # System directory (nested in testset directory unless storage is a concern)
 export DT_SYSDIR="${DT_MAINDIR}/zzz.DT${DT_SYS}_systems/"
 
 # Path to DOCK6 folder (NOT the bin folder)
-export DT_DOCKHOME="/absolute/path/to/dock/installation/"
+export DT_DOCKHOME="/gpfs/projects/rizzo/ooreilly/versions/dock6.13/"
 
 # Number of processors available for DT; defaults to maximum number available
-export DT_NPROC="`nproc`"
+export DT_NPROC="40"
 
 
 
@@ -66,11 +66,7 @@ if [ ! -e ${DT_DOCKHOME} ]; then
 fi
 
 if [ -e ${DT_SYSDIR} ]; then
-	echo "ERROR: DT_SYSDIR path already exists! Please save any important data or delete it before re-trying. DT_SYSDIR path will not be set."
-	unset DT_SYSDIR
-else
-	echo "Attempting to create zzz.DT_systems directory in `realpath --relative-to=./ ${DT_MAINDIR}`"
-	mkdir ${DT_SYSDIR} && echo "Successful!"
+	echo "WARNING: DT_SYSDIR path already exists! Note that it will be fully deleted and re-created with run.001, so any extant data should be saved elsewhere."
 fi
 
 # URL to download testset from Rizzo lab page
