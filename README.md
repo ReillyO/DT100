@@ -1,5 +1,5 @@
 # DT Test Set Series
-DOCKTest: Test sets of protein-ligand systems and wokflows to quickly check DOCK6 performance.
+DOCKTest: Test sets of protein-ligand systems and workflows to quickly check DOCK6 performance.
 
 # Variants
 
