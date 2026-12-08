@@ -21,8 +21,8 @@ wait
 
 echo `date`
 
-# dock all ligands
-bash run.003.pose_reproduction.sh
+# run all experiments requested
+bash run.003.experiments.sh
 wait
 
 echo `date`
