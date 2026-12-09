@@ -29,23 +29,25 @@ The `run.xxx` files and `zzz.scripts` folder should download automatically to yo
 Before running any scripts, open the `run.000.prepare_env.sh` in a text editor and:
 * Change the `DT_SYS` variable to the desired option (100S, 100R, 1244)
 * Change the `DT_MODE` variable to the desired option (FDPR, DNFL, GAFL)
-* Change the `MAINDIR` environment variable definition to the desired absolute path
-* Change the `DOCKHOME` variable to an absolute path to a DOCK installation (Note: path should not point to the `bin` folder, but to the folder above it)
-Optionally, the following can also be changed:
+* Change the `DT_MAINDIR` environment variable definition to the desired absolute path
+* Change the `DT_DOCKHOME` variable to an absolute path to a DOCK installation (Note: path should not point to the `bin` folder, but to the folder above it)
+
+Optionally, the following settings can also be changed depending on user need:
+
 * Change the `DT_SEEDS` variable to the desired random seeds for the run (by default, runs seeds 1 2 4). 
-* Change the `SYSDIR` environment variable definition to desired path if storage space is a concern. (recommend ~50GB of storage free)
-* Change the `DT_NPROC` environment variable to reflect the number of processors that DockTest should attempt to use.
+* Change the `DT_SYSDIR` environment variable definition to desired path if storage space is a concern. (defaults to MAINDIR, recommend ~50GB of storage free)
+* Change the `DT_NPROC` environment variable to reflect the number of processors that DockTest should attempt to use (defaults to number of available processors according to `nproc`).
 
 ## 3) Run The Scripts 
 ### a) Interactive
 
 The steps can be run one-by-one in an interactive bash terminal in the order indicated by the prefix numbers (000, 001, 002, etc).
 
-1) `source run.000.setup_env.sh` will set the needed paths in their environment variables.
-2) `bash run.001.fetch_and_organize.sh` will use `wget` to retrieve a tarball of system files, and unpack them into a standardized directory structure.
-3) `bash run.002.generate_grids.sh` will use `grid` to generate receptor grids - this step is computationally intensive.
-4) `bash run.003.experiments.sh` will use `dock6` to perform the desired benchmarks using all random seeds in the file - this step is computationally intensive.
-5) `bash run.004.analyze.sh` will collect the results of each case and report system successes as well as how they compare to the provided reference file - it requires Python3 to be installed and accessible.
+1) `source run.000.setup_env.sh` will set environment variables including paths, options, and download URL.
+2) `bash run.001.fetch_and_organize.sh` will use `wget` to retrieve a tarball of system files from the Rizzo Lab server, and unpack them into a standardized directory structure.
+3) `bash run.002.generate_grids.sh` will use `grid` to generate receptor grids - this step is computationally intensive and will initiate one process per core.
+4) `bash run.003.experiments.sh` will use `dock6` to perform the desired benchmark trials using all random seeds in the file - this step is computationally intensive and will initiate one process per core.
+5) `bash run.004.analyze.sh` will collect the results of each case and report system successes as well as how they compare to the provided reference file.
 
 ### b) Automated
 
@@ -83,9 +85,9 @@ If desired, specific parts of the DockTest directory can be removed in anticipat
 
 # Adding Systems
 
-After unpacking the downloaded TAR file, the `$SYSDIR` directory contains a directory for every system, labeled as its 4-letter PDB code. To add a system for analysis:
-1) Create a new directory in `$SYSDIR` named as the system's 4-character PDB code (eg 1A29)
-2) Create a directory `001.files` in the newly created 4-character folder (`$SYSDIR/1A29/001.files`)
+After unpacking the downloaded TAR file, the `$DT_SYSDIR` directory contains a directory for every system, labeled as its 4-letter PDB code. To add a system for analysis:
+1) Create a new directory in `$DT_SYSDIR` named as the system's 4-character PDB code (eg 1A29)
+2) Create a directory `001.files` in the newly created 4-character folder (`$DT_SYSDIR/1A29/001.files`)
 3) In `001.files`, add:
 * a charged receptor Mol2 file with name format SYSCODE.rec.clean.mol2 
 * charged ligand Mol2 file with name format SYSCODE.lig.am1bcc.mol2 
@@ -95,5 +97,5 @@ The new system should now be recognized and integrated into the benchmark the ne
 
 # Citation
 
-If you use this test suite, please cite "Pose Reproduction, Cross Docking, Database Enrichment, and Reverse Docking Benchmarks for DOCK6, Vina, and AutoDock 4 with Emphasis on Approved Drugs" published in JCIM by Corbo et al., from which the systems and preparation protocols were derived.
+If you use this test suite, please cite "Pose Reproduction, Cross Docking, Database Enrichment, and Reverse Docking Benchmarks for DOCK6, Vina, and AutoDock 4 with Emphasis on Approved Drugs" published in JCIM by Corbo et al. (2026), from which the system files and preparation protocols were derived.
 
