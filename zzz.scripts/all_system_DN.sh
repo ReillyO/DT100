@@ -203,7 +203,7 @@ simplex_grow_trans_step					1.0
 simplex_grow_rot_step					0.1
 simplex_grow_tors_step					10.0
 simplex_final_min					no
-simplex_random_seed					1
+simplex_random_seed					${seed}
 simplex_restraint_min					no
 atom_model						all
 vdw_defn_file						${dockparamdir}/vdw_de_novo.defn
