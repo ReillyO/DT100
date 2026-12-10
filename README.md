@@ -12,8 +12,8 @@ DOCKTest: Test sets of protein-ligand systems and workflows to quickly check DOC
 ## Tests
 
  * Flexible Docking Pose Reproduction (FDPR) - re-docks the ligand of each system to its receptor and checks accuracy
- * De Novo Focused Library (DNFL) - generates a fragment library from the system ligand, then attempts to reconstruct it
- * Genetic Algorithm Focused Library (GAFL) - shuffles the original ligand via 10 rounds of roulette, then attempts to reconstruct it with 10 rounds of elitism
+ * De Novo Focused Library (DNFL) - generates a focused fragment library from the system ligand, then attempts to reconstruct the ligand using the library
+ * Genetic Algorithm Focused Library (GAFL) - shuffles the original ligand via 10 rounds of roulette using the standard fragment library, then attempts to reconstruct the ligand with 10 rounds of elitism using a focused fragment library
 
 # Usage
 ## 1) Clone the repository from GitHub
@@ -83,7 +83,9 @@ Finally, per-case RMSDs and Tanimoto similarity scores are collected in `zzz.ana
 
 If desired, specific parts of the DockTest directory can be removed in anticipation of recalculation using the `clean.sh` script located in `zzz.scripts`. Running `bash zzz.scripts/clean.sh` will provide a series of interactive prompts for removing different parts of the directory. Be careful in what you remove. 
 
-# Adding Systems
+# Modifications
+
+## Adding Systems
 
 After unpacking the downloaded TAR file, the `$DT_SYSDIR` directory contains a directory for every system, labeled as its 4-letter PDB code. To add a system for analysis:
 1) Create a new directory in `$DT_SYSDIR` named as the system's 4-character PDB code (eg 1A29)
@@ -94,6 +96,16 @@ After unpacking the downloaded TAR file, the `$DT_SYSDIR` directory contains a d
 * and a receptor sphere file with name format SYSCODE.rec.clust.close.sph
 4) In the `zzz.parameters` directory, there is a file named `system_list.txt` that is referenced by the scripts. Open it in a text editor, and add the new system PDB code on a new line.
 The new system should now be recognized and integrated into the benchmark the next time it is run. If this system is to be permanently integrated into the testset, any errors it produces should be added to the appropriate reference file in `zzz.parameters` for future distribution.
+
+## Generating New Reference Files
+
+Reference files (`zzz.parameters/ref_????_Performance_Summary`) can be generated using existing Python analysis scripts. To generate a reference file, pass `"GENERATE_REFERENCE"` in place of a standard reference file to the appropriate Python script in `zzz.scripts` (current options of `FL_analysis.py` and `PR_analysis.py`). 
+
+The main use case of this functionality is updating reference files in the DT tarballs after new releases. In this case, references should be created based on a 1244-system 10-seed benchmark. To generate a pose reproduction reference file in a directory where all steps (_including_ 004) have completed, one would run:
+
+`python zzz.scripts/PR_analysis.py zzz.analysis/FDPR_all_rmsds.csv GENERATE_REFERENCE FDPR`
+
+The reference file `ref_FDPR_Performance_Summary` will be output to the working directory, and can be moved to `zzz.parameters` for future reference, or copied into the DT tarballs' `params` directories.
 
 # Citation
 
