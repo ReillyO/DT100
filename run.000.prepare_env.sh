@@ -19,7 +19,7 @@
 # Multiple modes can be selected by separating each mode by an underscore
 # For example, DT_MODE="DNFL_GAFL" to run both DN and GA focused-library tests
 
-export DT_MODE="DNFL"
+export DT_MODE="FDPR"
 
 # DT_SYS options:
 #
@@ -30,22 +30,22 @@ export DT_MODE="DNFL"
 #   1244: the 1,244 systems in the SB2025 test set (intensive)
 #
 
-export DT_SYS="1244"
+export DT_SYS="100R"
 
 # Series of random seeds to use in runs (space-separated)
-export DT_SEEDS="1 2 3 4 5 6 7 8 9 10"
+export DT_SEEDS="1 2 4"
 
 # Directory where results will be provided
-export DT_MAINDIR="/gpfs/projects/rizzo/ooreilly/active/DT100/trials/dev/v2.0.1/"
+export DT_MAINDIR="/path/to/main/DT100/dir"
 
 # System directory (nested in testset directory unless storage is a concern)
 export DT_SYSDIR="${DT_MAINDIR}/zzz.DT${DT_SYS}_systems/"
 
 # Path to DOCK6 folder (NOT the bin folder)
-export DT_DOCKHOME="/gpfs/projects/rizzo/ooreilly/versions/dock6.13/"
+export DT_DOCKHOME="/path/to/dock/installation/"
 
 # Number of processors available for DT; defaults to maximum number available
-export DT_NPROC="40"
+export DT_NPROC="`nproc`"
 
 
 
