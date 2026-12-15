@@ -30,7 +30,7 @@ nrun=1
 # loop reads systems from system_list.txt in $dtparamdir
 while read system; do
 	# move to system directory and copy in pertinent files
-	if [ -s mkdir ${sysdir}/${system}/003.FDPR_${label}/ ]; then rm -r mkdir ${sysdir}/${system}/003.FDPR_${label}/; fi
+	if [ -s ${sysdir}/${system}/003.FDPR_${label}/ ]; then rm -r mkdir ${sysdir}/${system}/003.FDPR_${label}/; fi
 	mkdir ${sysdir}/${system}/003.FDPR_${label}/
 	cd ${sysdir}/${system}/003.FDPR_${label}/
 	ln ${sysdir}/${system}/001.files/${system}.lig.am1bcc.mol2 ./
