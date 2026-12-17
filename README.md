@@ -8,6 +8,7 @@ DOCKTest: Test sets of protein-ligand systems and workflows to quickly check DOC
  * 100R: "Representative" set of systems that generally reproduces DOCK6 re-docking performance on the larger SB2025 test set.
  * 100S: "Successful" set of systems that usually generate successes in DOCK6 re-docking; readily interpretable sanity check for new changes.
  * 1244: All systems in the SB2025 test set; more computationally intensive but more thorough picture of current DOCK6 performance.
+ * FRMA: Systems containing an approved drug and corresponding target. Derived from the FARMA set presented in SB2025.
 
 ## Tests
 
